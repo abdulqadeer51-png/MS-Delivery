@@ -175,10 +175,9 @@ export default function Footer() {
             <Link to="/contact" className="hover:text-[#FFD400] transition-colors">
               Claims &amp; Support
             </Link>
-            <span className="inline-flex items-center gap-1.5 text-[#FFD400] font-semibold">
-              <span className="w-2 h-2 rounded-full bg-[#D71920]" />
-              Stage 1 Public Portal
-            </span>
+            <Link to="/admin" className="text-[#FFD400] hover:underline font-semibold">
+              Admin Dashboard
+            </Link>
           </div>
         </div>
       </div>

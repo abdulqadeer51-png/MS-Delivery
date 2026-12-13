@@ -51,6 +51,12 @@ export default function Navbar() {
               <Search className="w-3.5 h-3.5" />
               <span>Quick Track</span>
             </Link>
+            <Link
+              to="/admin"
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#FFD400] text-[#202124] hover:bg-[#EBC300] font-extrabold transition-colors"
+            >
+              <span>Admin Portal</span>
+            </Link>
           </div>
         </div>
       </div>
