@@ -3,8 +3,6 @@
 -- Includes all 15 core tables, constraints, indexes, and triggers.
 -- ============================================================================
 
-CREATE EXTENSION IF NOT EXISTS "pgcrypto";
-
 -- Reusable updated_at trigger function
 CREATE OR REPLACE FUNCTION public.set_updated_at()
 RETURNS TRIGGER AS $$
@@ -75,10 +73,18 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
-DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
-CREATE TRIGGER on_auth_user_created
-  AFTER INSERT ON auth.users
-  FOR EACH ROW EXECUTE FUNCTION public.handle_new_auth_user();
+-- Safely attach auth.users trigger if current SQL role has privilege;
+-- otherwise profiles are provisioned by the backend or SQL upsert.
+DO $$
+BEGIN
+  DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+  CREATE TRIGGER on_auth_user_created
+    AFTER INSERT ON auth.users
+    FOR EACH ROW EXECUTE FUNCTION public.handle_new_auth_user();
+EXCEPTION
+  WHEN insufficient_privilege THEN
+    RAISE NOTICE 'Skipping auth.users trigger (insufficient privilege); backend will provision profiles.';
+END $$;
 
 -- ----------------------------------------------------------------------------
 -- 3. customers
